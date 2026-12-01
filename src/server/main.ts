@@ -1,3 +1,5 @@
+import path from "node:path";
+import express from "express";
 import pg from "pg";
 import { createApp } from "./app.js";
 import { postgresDatabase } from "./db.js";
@@ -19,6 +21,19 @@ const pool = new pg.Pool({
 const db = postgresDatabase(pool);
 const auth = createLocalAuth(db, { origin, secureCookies: production });
 const app = createApp(db, auth.resolveIdentity, auth);
+// Optional single-origin hosting: serve the built client from this process.
+const staticDir = process.env.STATIC_DIR;
+if (staticDir) {
+  const root = path.resolve(staticDir);
+  // The client build shares dist/ with the compiled server; never serve that.
+  app.use("/server", (_request, response) => {
+    response.status(404).end();
+  });
+  app.use(express.static(root, { index: false }));
+  app.get(/^\/(?!api(?:\/|$)).*/, (_request, response) => {
+    response.sendFile(path.join(root, "index.html"));
+  });
+}
 const stopNotificationWorker = startNotificationWorker(db);
 const stopKolabSyncWorker = startKolabSyncWorker(db);
 const server = app.listen(
