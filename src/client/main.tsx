@@ -18,6 +18,7 @@ import { FarmMembersPage } from "./farm-members.js";
 import { UnitRegistry } from "./units.js";
 import { AuthScreen } from "./auth.js";
 import {
+  AuthRequestError,
   authRequest,
   isUnauthenticatedAuthError,
   setCsrfToken,
@@ -394,7 +395,11 @@ function AuthGate() {
       .catch((error: unknown) => {
         if (active) {
           setCsrfToken(null);
-          if (isUnauthenticatedAuthError(error)) {
+          // Backend not deployed yet (404): show the login screen instead of a session error.
+          if (
+            isUnauthenticatedAuthError(error) ||
+            (error instanceof AuthRequestError && error.status === 404)
+          ) {
             setAuth(null);
             setSessionError(false);
           } else {
