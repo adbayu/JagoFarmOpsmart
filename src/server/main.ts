@@ -21,8 +21,10 @@ const auth = createLocalAuth(db, { origin, secureCookies: production });
 const app = createApp(db, auth.resolveIdentity, auth);
 const stopNotificationWorker = startNotificationWorker(db);
 const stopKolabSyncWorker = startKolabSyncWorker(db);
-const server = app.listen(Number(process.env.PORT ?? 3001), "127.0.0.1", () =>
-  console.log("OpSmart API ready"),
+const server = app.listen(
+  Number(process.env.PORT ?? 3001),
+  process.env.HOST ?? "127.0.0.1",
+  () => console.log("OpSmart API ready"),
 );
 for (const signal of ["SIGINT", "SIGTERM"] as const)
   process.on(signal, () => {
