@@ -6,6 +6,13 @@ export const pages = [
     description: "Ringkasan farm berdasarkan catatan operasional.",
   },
   {
+    path: "/agent",
+    label: "Asisten Agen",
+    group: "Ringkasan",
+    description:
+      "Agen AI yang membaca data farm dan menyusun usulan aksi untuk disetujui.",
+  },
+  {
     path: "/standups",
     label: "Daily Standup",
     group: "Ringkasan",

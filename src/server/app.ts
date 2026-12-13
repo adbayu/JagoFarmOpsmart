@@ -135,6 +135,30 @@ import type { createLocalAuth } from "./identity.js";
 import { createStandups } from "../modules/standups/service.js";
 import type { StandupRuntime } from "../modules/standups/calendar.js";
 import { createKolabSyncService } from "../modules/kolab-sync/service.js";
+import type {
+  ChatModel,
+  ConversationDetail,
+} from "../modules/agent/contracts.js";
+import {
+  approveProposal,
+  createConversation,
+  getConversation,
+  listConversations,
+  rejectProposal,
+  sendMessage,
+} from "../modules/agent/service.js";
+
+/** Provider-native replay data stays on the server. */
+function publicConversation(detail: ConversationDetail): ConversationDetail {
+  return {
+    ...detail,
+    messages: detail.messages.map((message) =>
+      message.turn.role === "assistant"
+        ? { ...message, turn: { ...message.turn, raw: undefined } }
+        : message,
+    ),
+  };
+}
 
 /** Auth adapter must validate an actual session, never return a user from an unverified header. */
 export type ResolveIdentity = (
@@ -145,6 +169,7 @@ export function createApp(
   resolveIdentity: ResolveIdentity = async () => null,
   auth?: ReturnType<typeof createLocalAuth>,
   standupRuntime?: StandupRuntime,
+  agentModel: ChatModel | null = null,
 ) {
   const app = express();
   app.disable("x-powered-by");
@@ -224,6 +249,89 @@ export function createApp(
           await requireActor(req),
           uuid.parse(req.params.farmId),
           uuid.parse(req.params.notificationId),
+        ),
+      });
+    },
+  );
+  app.get("/api/farms/:farmId/agent", (_req, res) => {
+    res.json({
+      data: { available: agentModel !== null, model: agentModel?.name ?? null },
+    });
+  });
+  app.get("/api/farms/:farmId/agent/conversations", async (req, res) => {
+    res.json({
+      data: await listConversations(
+        db,
+        await requireActor(req),
+        uuid.parse(req.params.farmId),
+      ),
+    });
+  });
+  app.post("/api/farms/:farmId/agent/conversations", async (req, res) => {
+    res.json({
+      data: await createConversation(
+        db,
+        await requireActor(req),
+        uuid.parse(req.params.farmId),
+        req.body,
+      ),
+    });
+  });
+  app.get(
+    "/api/farms/:farmId/agent/conversations/:conversationId",
+    async (req, res) => {
+      res.json({
+        data: publicConversation(
+          await getConversation(
+            db,
+            await requireActor(req),
+            uuid.parse(req.params.farmId),
+            uuid.parse(req.params.conversationId),
+          ),
+        ),
+      });
+    },
+  );
+  app.post(
+    "/api/farms/:farmId/agent/conversations/:conversationId/messages",
+    async (req, res) => {
+      res.json({
+        data: publicConversation(
+          await sendMessage(
+            db,
+            agentModel,
+            await requireActor(req),
+            uuid.parse(req.params.farmId),
+            uuid.parse(req.params.conversationId),
+            req.body,
+          ),
+        ),
+      });
+    },
+  );
+  app.post(
+    "/api/farms/:farmId/agent/proposals/:proposalId/approve",
+    async (req, res) => {
+      res.json({
+        data: await approveProposal(
+          db,
+          await requireActor(req),
+          uuid.parse(req.params.farmId),
+          uuid.parse(req.params.proposalId),
+        ),
+      });
+    },
+  );
+  app.post(
+    "/api/farms/:farmId/agent/proposals/:proposalId/reject",
+    async (req, res) => {
+      res.json({
+        data: await rejectProposal(
+          db,
+          await requireActor(req),
+          uuid.parse(req.params.farmId),
+          uuid.parse(req.params.proposalId),
+          req.body,
         ),
       });
     },

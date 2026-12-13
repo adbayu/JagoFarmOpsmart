@@ -102,3 +102,10 @@ ALTER DEFAULT PRIVILEGES FOR ROLE opsmart_migrator IN SCHEMA public
   GRANT SELECT, INSERT ON TABLES TO opsmart_runtime;
 ALTER DEFAULT PRIVILEGES FOR ROLE opsmart_migrator IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO opsmart_runtime;
+
+-- Agent assistant: messages are append-only; conversations bump updated_at;
+-- proposals move through their approval lifecycle only.
+GRANT UPDATE (updated_at) ON TABLE public.agent_conversation TO opsmart_runtime;
+GRANT UPDATE (status, result, error_code, decided_by, decided_at, reject_reason,
+  executed_at, updated_at)
+  ON TABLE public.agent_action_proposal TO opsmart_runtime;

@@ -54,6 +54,9 @@ Mulai dari [AGENTS.md](AGENTS.md), [arsitektur](docs/architecture.md), lalu
   ditandai `UNAVAILABLE` dengan alasannya.
 - Akun lokal: daftar, masuk, keluar, sesi tujuh hari, pembatasan percobaan masuk,
   pemeriksaan origin dan CSRF untuk mutasi.
+- Asisten Agen (`/agent`): agen AI dengan tool-calling yang membaca data farm dan
+  menyusun usulan aksi (jadwal, status jadwal, biaya) yang baru dijalankan setelah
+  disetujui pengguna. Lihat [agent-assistant.md](docs/agent-assistant.md).
 - Pengujian nyata schema/transaksi dengan PGlite serta tes konkurensi PostgreSQL terpisah.
 
 Panduan untuk grant database, sesi produksi, proxy, dan logging ada di

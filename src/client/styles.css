@@ -3004,3 +3004,144 @@ body:has(.auth-page) {
     flex-direction: column;
   }
 }
+
+/* Asisten Agen */
+.agent-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.agent-sidebar,
+.agent-chat {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.agent-sidebar ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+.agent-sidebar li button {
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-sidebar li button.is-active {
+  border-color: var(--forest);
+  background: var(--forest-soft);
+}
+.agent-transcript {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+.agent-turn {
+  max-width: 85%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+.agent-turn p {
+  margin: 0;
+}
+.agent-turn.is-user {
+  justify-self: end;
+  background: var(--forest);
+  color: #fff;
+}
+.agent-turn.is-assistant {
+  justify-self: start;
+  background: var(--forest-soft);
+  display: grid;
+  gap: 0.5rem;
+}
+.agent-tool-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.agent-proposal {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--focus);
+  border-radius: 10px;
+  background: var(--surface);
+  display: grid;
+  gap: 0.4rem;
+  white-space: normal;
+}
+.agent-proposal.is-executed {
+  border-left-color: var(--forest);
+}
+.agent-proposal.is-rejected,
+.agent-proposal.is-failed {
+  border-left-color: #a3402d;
+}
+.agent-proposal-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.agent-proposal-summary {
+  font-weight: 600;
+}
+.agent-proposal-error,
+.agent-error {
+  color: #a3402d;
+}
+.agent-proposal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.agent-proposal-actions button:first-child {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+.agent-examples {
+  display: grid;
+  gap: 0.5rem;
+}
+.agent-examples button {
+  text-align: left;
+  font-weight: 500;
+}
+.agent-thinking {
+  color: var(--muted);
+}
+.agent-composer {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+.agent-composer label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+.agent-composer textarea {
+  resize: vertical;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .agent-layout {
+    grid-template-columns: 1fr;
+  }
+  .agent-turn {
+    max-width: 100%;
+  }
+}

@@ -10,6 +10,8 @@ export const errorMessages = {
     "Pengisian standup ditutup. Laporan hanya dapat diubah pada hari kerja sebelum pukul 12.00 WIB.",
   INTEGRATION_NOT_READY:
     "Integrasi Kolab belum siap di server. Hubungi pengelola OpSmart.",
+  AGENT_UNAVAILABLE:
+    "Asisten agen belum tersedia atau sedang gangguan. Coba lagi nanti.",
   INTERNAL: "Permintaan gagal disimpan. Silakan coba lagi.",
 } as const;
 export type ErrorCode = keyof typeof errorMessages;
@@ -28,5 +30,6 @@ export const httpStatus: Record<ErrorCode, number> = {
   INSUFFICIENT_STOCK: 409,
   STANDUP_CLOSED: 409,
   INTEGRATION_NOT_READY: 503,
+  AGENT_UNAVAILABLE: 503,
   INTERNAL: 500,
 };

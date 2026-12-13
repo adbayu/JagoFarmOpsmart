@@ -7,7 +7,7 @@ docs/business-rules.md dan tugas terkait di docs/implementation-roadmap.md dahul
 
 ## Struktur
 
-- src/modules/{farms,farming,schedules,inventory,finance,harvest,products,sales,analytics}:
+- src/modules/{farms,farming,schedules,inventory,finance,harvest,products,sales,analytics,agent}:
   kontrak/domain/service/query milik modul. Tambahkan persistence dan API wiring saat diperlukan.
 - src/shared: domain values, validation scalar, errors, exact decimal helpers.
 - src/server: transaction adapter, idempotency/authorization wrapper, Express boundary.
@@ -36,6 +36,8 @@ docs/business-rules.md dan tugas terkait di docs/implementation-roadmap.md dahul
 13. Selalu tambah/perbarui tes saat mengubah logika bisnis; cek rollback, retry dan tenant isolation.
 14. Jangan mengedit migration yang telah diterapkan secara destruktif. Gunakan migration berikutnya.
 15. Jangan mengimplementasikan Phase 2/3 saat tugas MVP tanpa permintaan eksplisit.
+    Pengecualian: modul agen (docs/agent-assistant.md) disetujui pemilik 2026-12-13.
+    Agen hanya mengubah data lewat usulan yang disetujui anggota dan service command().
 16. Jangan membuka akses melalui x-user-id atau identitas dari body. ResolveIdentity default deny.
 17. Ubah updated_at secara eksplisit pada UPDATE entitas mutable. Ledger/child immutable memakai waktu induk.
 

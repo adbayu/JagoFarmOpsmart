@@ -2,6 +2,7 @@ import pg from "pg";
 import { createApp } from "./app.js";
 import { postgresDatabase } from "./db.js";
 import { createLocalAuth } from "./identity.js";
+import { chatModelFromEnv } from "../modules/agent/providers.js";
 import { startNotificationWorker } from "../modules/notifications/worker.js";
 import { startKolabSyncWorker } from "../modules/kolab-sync/worker.js";
 if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL in .env");
@@ -18,7 +19,13 @@ const pool = new pg.Pool({
 });
 const db = postgresDatabase(pool);
 const auth = createLocalAuth(db, { origin, secureCookies: production });
-const app = createApp(db, auth.resolveIdentity, auth);
+const app = createApp(
+  db,
+  auth.resolveIdentity,
+  auth,
+  undefined,
+  chatModelFromEnv(),
+);
 const stopNotificationWorker = startNotificationWorker(db);
 const stopKolabSyncWorker = startKolabSyncWorker(db);
 const server = app.listen(Number(process.env.PORT ?? 3001), "127.0.0.1", () =>
