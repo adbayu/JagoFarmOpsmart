@@ -40,6 +40,7 @@ import { WastePage } from "./waste.js";
 import { MaggotPage } from "./maggot.js";
 import { WaterTransferPage } from "./water-transfer.js";
 import { NotificationsPage } from "./notifications.js";
+import { AgentPage } from "./agent.js";
 import { StandupShell, StandupsPage, useStandups } from "./standups.js";
 import { EducationPage } from "./education.js";
 import { Icon, type IconName } from "./icons.js";
@@ -48,6 +49,7 @@ import "./styles.css";
 const navIcons: Record<(typeof pages)[number]["path"], IconName> = {
   "/dashboard": "home",
   "/notifications": "bell",
+  "/agent": "message",
   "/standups": "calendar",
   "/farms": "farm",
   "/farm/members": "farm",
@@ -249,6 +251,7 @@ function Shell({
               path="/notifications"
               element={<NotificationsPage state={farmState} />}
             />
+            <Route path="/agent" element={<AgentPage state={farmState} />} />
             <Route path="/farms" element={<FarmRegistry state={farmState} />} />
             <Route
               path="/farm/members"
@@ -333,6 +336,7 @@ function Shell({
                     "/farm/members",
                     "/dashboard",
                     "/notifications",
+                    "/agent",
                     "/education",
                     "/standups",
                     "/farm/fish",

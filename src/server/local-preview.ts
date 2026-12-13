@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { createApp } from "./app.js";
+import { chatModelFromEnv } from "../modules/agent/providers.js";
 import type { Database } from "./db.js";
 import { createLocalAuth } from "./identity.js";
 
@@ -49,7 +50,13 @@ export async function createLocalPreview(options: {
       secureCookies: false,
     });
     return {
-      app: createApp(db, auth.resolveIdentity, auth),
+      app: createApp(
+        db,
+        auth.resolveIdentity,
+        auth,
+        undefined,
+        chatModelFromEnv(),
+      ),
       db,
       close: () => sql.close(),
     };
